@@ -1,4 +1,35 @@
-# HSIC Lasso optimization
+# MK-HSIC-Lasso
+
+**Multi-Kernel Hilbert–Schmidt Independence Criterion Lasso (MK-HSIC-Lasso)** for high-dimensional nonlinear and non-redundant feature selection in molecular and multi-omics data.
+
+This repository accompanies Chapter 3 of Xiaowen Li's PhD thesis (*Disease risk prediction based on deep learning models using big molecular data*). It contains:
+1. **LARS-based MK-HSIC-Lasso** (extending [pyHSICLasso](https://github.com/riken-aip/pyHSICLasso) v1.4.2 to combine Gaussian, degree-2 polynomial, and linear kernels per feature via convex optimization); and
+2. **CD-MK-HSIC-Lasso** (`hsic_tools`, detailed below), a memory-efficient parallel coordinate descent implementation with sequential strong rules developed with New Zealand eScience Infrastructure (NeSI).
+
+## Method Overview
+
+MK-HSIC-Lasso solves the convex problem:
+
+$$\min_{\boldsymbol{\gamma} \in \mathbb{R}^{d \times k}} \frac{1}{2}\left\lVert \bar{\mathbf{L}} - \sum_{i=1}^{d}\sum_{j=1}^{k}\gamma_{ij}\bar{\mathbf{K}}_{ij} \right\rVert_{\text{F}}^{2} + \lambda \sum_{i=1}^{d}\sum_{j=1}^{k}\gamma_{ij} \quad \text{s.t. } \gamma_{ij} \ge 0,$$
+
+where $\bar{\mathbf{K}}_{ij}$ is the centered, Frobenius-normalized Gram matrix of feature $i$ under base kernel $j \in \{1,\dots,k\}$ and $\bar{\mathbf{L}}$ is the centered, normalized Gram matrix of the outcome. Default thesis settings use block HSIC ($B = 20$, $M = 3$) and Gaussian bandwidth $\sigma^2 = 1$ on standardized features.
+
+## Citation
+
+If you use this code in your research, please cite:
+
+```bibtex
+@phdthesis{li2026disease,
+  title  = {Disease risk prediction based on deep learning models using big molecular data},
+  author = {Li, Xiaowen},
+  year   = {2026},
+  note   = {Chapter 3: MK-HSIC-Lasso, available at \url{https://github.com/XiaowenLi243/MK-HSIC-Lasso}}
+}
+```
+
+---
+
+## HSIC Lasso Optimization (`hsic_tools` / CD-MK-HSIC-Lasso)
 
 This project aims at optimizing the memory consumption of HSIC Lasso to scale it to very large datasets.
 
